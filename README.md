@@ -108,6 +108,7 @@ interrupts | name | --collector.interrupts.name-include | --collector.interrupts
 netdev | device | --collector.netdev.device-include | --collector.netdev.device-exclude
 qdisk | device | --collector.qdisk.device-include | --collector.qdisk.device-exclude
 slabinfo | slab-names | --collector.slabinfo.slabs-include | --collector.slabinfo.slabs-exclude
+sonic_state_db | sensor | --collector.sonic_state_db.sensor-include | --collector.sonic_state_db.sensor-exclude
 sysctl | all | --collector.sysctl.include | N/A
 systemd | unit | --collector.systemd.unit-include | --collector.systemd.unit-exclude
 
@@ -208,6 +209,7 @@ processes | Exposes aggregate process statistics from `/proc`. | Linux
 qdisc | Exposes [queuing discipline](https://en.wikipedia.org/wiki/Network_scheduler#Linux_kernel) statistics | Linux
 slabinfo | Exposes slab statistics from `/proc/slabinfo`. Note that permission of `/proc/slabinfo` is usually 0400, so set it appropriately. | Linux
 softirqs | Exposes detailed softirq statistics from `/proc/softirqs`. | Linux
+sonic_state_db | Exposes SONiC platform sensor values cached in Redis STATE_DB. | Linux
 sysctl | Expose sysctl values from `/proc/sys`. Use `--collector.sysctl.include(-info)` to configure. | Linux
 swap | Expose swap information from `/proc/swaps`. | Linux
 systemd | Exposes service and system status from [systemd](http://www.freedesktop.org/wiki/Software/systemd/). | Linux
@@ -313,6 +315,14 @@ node_sysctl_info{key="kernel.seccomp.actions_avail", index="0", value="kill_proc
 node_sysctl_info{key="kernel.seccomp.actions_avail", index="1", value="kill_thread"} 1
 ...
 ```
+
+### SONiC STATE_DB Collector
+
+The `sonic_state_db` collector can be enabled with `--collector.sonic_state_db`.
+It exposes SONiC platform sensor data cached in Redis `STATE_DB`, including
+`VOLTAGE_INFO`, `CURRENT_INFO`, `TEMPERATURE_INFO`, `THERMAL_INFO`, `PSU_INFO`,
+and `FAN_INFO`. Numeric, boolean, and timestamp fields are exported as gauges;
+other non-empty fields are exported as `node_sonic_state_db_info` labels.
 
 ### Textfile Collector
 
